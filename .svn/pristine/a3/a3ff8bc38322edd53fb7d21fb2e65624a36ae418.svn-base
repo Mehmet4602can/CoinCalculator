@@ -1,0 +1,177 @@
+﻿@{
+    ViewData["Title"] = "Coin Takip";
+    var tokenexplorer = ViewData["TokenExists"] as bool? ?? false;
+}
+
+<div class="container mt-4">
+    <h2>Coin Calculator</h2>
+    @if (tokenexplorer != false)
+    {
+        <a id="btnEkle" class="btn btn-secondary">Kaydet</a>
+    }
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Coin Adı</th>
+                <th>Toplam Fiyat (USDT)</th>
+                <th>Alış Fiyatı (USDT)</th>
+                <th>Miktar</th>
+                <th>Güncel Fiyat (USDT)</th>
+                <th>Kar/Zarar (USDT)</th>
+                <th>K/Z Oranı (%)</th>
+                <th>Sıfıra Sıfır Kurtarma (%)</th>
+                <th>Olası Alış Fiyatı (USDT)</th>
+                <th>Zirve</th>
+            </tr>
+        </thead>
+        <tbody id="coinTable">
+            <tr>
+                <td>
+                    @if (tokenexplorer == false)
+                    {
+                        <button class="btn btn-success add-row">+</button>
+                    }
+
+                </td>
+                <td>
+                    <select id="coinAdi" class="form-control coin-select">
+                        <option value="">Seçiniz</option>
+                    </select>
+                </td>
+                <td><input type="number" id="toplamFiyat" class="form-control toplam-fiyat"></td>
+                <td><input type="number" id="alisFiyat" class="form-control alis-fiyat"></td>
+                <td><input type="text" id="miktar" class="form-control miktar" readonly></td>
+                <td><input type="text" id="guncelFiyat" class="form-control guncel-fiyat" readonly></td>
+                <td><input type="text" id="karZarar" class="form-control kar-zarar" readonly></td>
+                <td><input type="text" id="kzOrani" class="form-control kz-orani" readonly></td>
+                <td><input type="text" id="kurtarma" class="form-control sifira-kurtarma" readonly></td>
+                <td><input type="number" id="olasiDurum" class="form-control olasi-durum"></td>
+                <td><input type="text" id="zirve" class="form-control zirve" readonly></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<input type="hidden" id="userId" value="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value" />
+<script src="~/js/jquery-3.6.0.min.js"></script>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    $(document).ready(function () {
+
+        // Verileri çek
+        $.get('/Coin/GetUserCoinData', function (data) {
+            console.log(data);
+            if (data && data.length > 0) {
+                data.forEach(item => {
+                    $('#coinTable').append(`
+                        <tr>
+                            <td>
+
+                                <button class="btn btn-danger delete-row" data-id="${item.coinId}">-</button>
+                            </td>
+
+                            <td>
+                                <input id="coinAdi" type="text" class="form-control" value="${item.coinAdi}" readonly>
+                            </td>
+                            <td>
+                                <input type="number" id="toplamFiyat" class="form-control" value="${item.toplamFiyat}">
+                            </td>
+                            <td>
+                                <input type="number" id="alisFiyat"  class="form-control" value="${item.alis}">
+                            </td>
+                            <td>
+                                <input type="text"  id="miktar" class="form-control" value="${item.miktar}" readonly>
+                            </td>
+                            <td>
+                                <input type="text" id="guncelFiyat" class="form-control" value="${item.guncelFiyat}" readonly>
+                            </td>
+                            <td>
+                                <input type="text" id="karZarar" class="form-control" value="${item.karZarar}" readonly>
+                            </td>
+                            <td>
+                                <input type="text"  id="kzOrani" class="form-control" value="${item.kzOrani}" readonly>
+                            </td>
+                            <td>
+                                <input type="text"  id="kurtarma" class="form-control" value="${item.sifiraSifirKurtarma}" readonly>
+                            </td>
+                            <td>
+                                <input type="number" id="olasiDurum" class="form-control" value="${item.olasiDurum}">
+                            </td>
+                            <td>
+                                <input type="text"  id="zirve" class="form-control" value="${item.zirve}" readonly>
+                            </td>
+                        </tr>
+                    `);
+                });
+            } else {
+                $('#coinTable').append(`<tr><td colspan="11" class="text-center">Kayıtlı veri bulunamadı.</td></tr>`);
+            }
+        });
+    });
+    $(document).on('click', '.delete-row', function () {
+        var id = $(this).data('id');
+        $.ajax({
+            url: '/Coin/DeleteCoin/' + id,
+            type: 'POST',
+            success: function (response) {
+                if (response.success) {
+                    Notiflix.Notify.success(response.message);
+                    location.reload();
+                } else {
+                    Notiflix.Notify.failure(response.message);
+                }
+            }
+        });
+    });
+    $("#btnEkle").click(function () {
+        var coinData = {
+            CoinAdı: $("#coinAdi").val() || "",
+            ToplamFiyat: isNaN(parseFloat($("#toplamFiyat").val())) ? 0 : parseFloat($("#toplamFiyat").val()),
+            Alış: isNaN(parseFloat($("#alisFiyat").val())) ? 0 : parseFloat($("#alisFiyat").val()),
+            Miktar: isNaN(parseFloat($("#miktar").val())) ? 0 : parseFloat($("#miktar").val()),
+            GüncelFiyat: isNaN(parseFloat($("#guncelFiyat").val())) ? 0 : parseFloat($("#guncelFiyat").val()),
+            KarZarar: isNaN(parseFloat($("#karZarar").val())) ? 0 : parseFloat($("#karZarar").val()),
+            KzOranı: isNaN(parseFloat($("#kzOrani").val())) ? 0 : parseFloat($("#kzOrani").val()),
+            SıfıraSıfırKurtarma: isNaN(parseFloat($("#kurtarma").val())) ? 0 : parseFloat($("#kurtarma").val()),
+            OlasıDurum: isNaN(parseFloat($("#olasiDurum").val())) ? 0 : parseFloat($("#olasiDurum").val()),
+            Zirve: isNaN(parseFloat($("#zirve").val())) ? 0 : parseFloat($("#zirve").val()),
+            UserId: $("#userId").val() || null
+        };
+        console.log("Gönderilen Veri:", JSON.stringify(coinData));
+        // AJAX ile veriyi backend'e gönder
+        $.ajax({
+            url: "/Coin/AddCoin",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(coinData),
+            success: function (response) {
+                if (response.success) {
+                    Notiflix.Notify.success(response.message);
+                    location.reload();
+                } else {
+                    Notiflix.Notify.failure(response.message);
+                }
+            },
+            error: function (xhr) {
+                console.error("Hata Detayı:", xhr.responseText);
+                Notiflix.Notify.failure("Sunucu hatası oluştu!");
+            }
+        });
+    });
+        function updateData(data) {
+        $.ajax({
+            url: '/Coin/UpdateUserCoinData',
+            type: 'POST',
+            data: data,
+            success: function (response) {
+                if (response.success) {
+                    Notiflix.Notify.Success(response.message);
+                } else {
+                    Notiflix.Notify.Failure(response.message);
+                }
+            }
+        });
+    }
+</script>

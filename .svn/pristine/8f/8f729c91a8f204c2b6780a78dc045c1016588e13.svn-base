@@ -1,0 +1,99 @@
+﻿using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace CoinCalculator.Migrations
+{
+    /// <inheritdoc />
+    public partial class mssql_migration_529 : Migration
+    {
+        /// <inheritdoc />
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.RenameColumn(
+                name: "Toplamfiyat",
+                table: "Coins",
+                newName: "ToplamFiyat");
+
+            migrationBuilder.RenameColumn(
+                name: "SıfıraSıfırKurtarma",
+                table: "Coins",
+                newName: "SifiraSifirKurtarma");
+
+            migrationBuilder.RenameColumn(
+                name: "Kzoranı",
+                table: "Coins",
+                newName: "KzOrani");
+
+            migrationBuilder.RenameColumn(
+                name: "GüncelFiyat",
+                table: "Coins",
+                newName: "GuncelFiyat");
+
+            migrationBuilder.RenameColumn(
+                name: "CoinAdı",
+                table: "Coins",
+                newName: "CoinAdi");
+
+            migrationBuilder.RenameColumn(
+                name: "Alış",
+                table: "Coins",
+                newName: "Alis");
+
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Coins_UserId",
+                table: "Coins",
+                column: "UserId");
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_Coins_Users_UserId",
+                table: "Coins",
+                column: "UserId",
+                principalTable: "Users",
+                principalColumn: "UserId");
+        }
+
+        /// <inheritdoc />
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropForeignKey(
+                name: "FK_Coins_Users_UserId",
+                table: "Coins");
+
+            migrationBuilder.DropIndex(
+                name: "IX_Coins_UserId",
+                table: "Coins");
+
+            migrationBuilder.RenameColumn(
+                name: "ToplamFiyat",
+                table: "Coins",
+                newName: "Toplamfiyat");
+
+            migrationBuilder.RenameColumn(
+                name: "SifiraSifirKurtarma",
+                table: "Coins",
+                newName: "SıfıraSıfırKurtarma");
+
+            migrationBuilder.RenameColumn(
+                name: "KzOrani",
+                table: "Coins",
+                newName: "Kzoranı");
+
+            migrationBuilder.RenameColumn(
+                name: "GuncelFiyat",
+                table: "Coins",
+                newName: "GüncelFiyat");
+
+            migrationBuilder.RenameColumn(
+                name: "CoinAdi",
+                table: "Coins",
+                newName: "CoinAdı");
+
+            migrationBuilder.RenameColumn(
+                name: "Alis",
+                table: "Coins",
+                newName: "Alış");
+        }
+    }
+}

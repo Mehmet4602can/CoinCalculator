@@ -1,0 +1,141 @@
+﻿@model CoinCalculator.Models.User
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<style>
+
+    .container {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .form-group label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+    .btn-primary {
+        width: 100%;
+        background-color: #007bff;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-footer {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+        .form-footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+            .form-footer a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="container">
+    <h2>Kayıt Ol</h2>
+    <form asp-action="Index" method="post">
+        <div class="form-group">
+            <label for="Ad">Ad</label>
+            <input type="text" class="form-control" id="Ad" name="Ad" value="@Model.Ad" />
+            @if (ViewData.ModelState.ContainsKey("Ad") && ViewData.ModelState["Ad"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["Ad"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="Soyad">Soyad</label>
+            <input type="text" class="form-control" id="Soyad" name="Soyad" value="@Model.Soyad" />
+            @if (ViewData.ModelState.ContainsKey("Soyad") && ViewData.ModelState["Soyad"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["Soyad"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+        <div class="form-group">
+            <label for="Email">E-posta</label>
+            <input type="email" class="form-control" id="Email" name="Email" value="@Model.Email" />
+            @if (ViewData.ModelState.ContainsKey("Email") && ViewData.ModelState["Email"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["Email"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="UserName">Kullanıcı Adı</label>
+            <input type="text" class="form-control" id="UserName" name="UserName" value="@Model.UserName" />
+            @if (ViewData.ModelState.ContainsKey("UserName") && ViewData.ModelState["UserName"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["UserName"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+
+
+        <div class="form-group">
+            <label for="Parola">Şifre</label>
+            <input type="password" class="form-control" id="Parola" name="Parola" value="@Model.Parola" />
+            @if (ViewData.ModelState.ContainsKey("Parola") && ViewData.ModelState["Parola"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["Parola"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="againparola">Şifre Tekrarı</label>
+            <input type="password" class="form-control" id="againPassword" name="againPassword" value="@Model.Parola" />
+            @if (ViewData.ModelState.ContainsKey("againPassword") && ViewData.ModelState["againPassword"]?.Errors.Any() == true)
+            {
+                <div class="text-danger">@ViewData.ModelState["againPassword"]?.Errors[0].ErrorMessage</div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+    </form>
+
+    <div class="form-footer">
+        <p>Zaten bir hesabınız var mı? <a href="Signin">Giriş Yap</a></p>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

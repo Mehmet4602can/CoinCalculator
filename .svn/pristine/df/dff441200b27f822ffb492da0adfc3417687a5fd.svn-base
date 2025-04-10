@@ -1,0 +1,215 @@
+﻿@{
+    var tokenexplorer = ViewData["TokenExists"] as bool? ?? false;
+}
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Coin Calculator</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/notiflix.min.css">
+
+    <style>
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+            .navbar-brand img {
+                max-height: 40px;
+                margin: 0px;
+            }
+
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-size: 1rem;
+            padding: 10px 15px;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: #0056b3 !important;
+            }
+
+        .navbar-collapse {
+            justify-content: flex-end;
+        }
+
+        footer {
+            background-color: #ffffff;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: auto;
+        }
+
+            footer .container {
+                text-align: center;
+            }
+
+            footer a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
+
+        .container {
+            margin-top: 20px;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+
+            .btn-primary:focus {
+                outline: none;
+            }
+
+        input[type="text"],
+        input[type="password"],
+        select.form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+            input[type="text"]:focus,
+            input[type="password"]:focus,
+            select.form-control:focus {
+                border-color: #007bff;
+                outline: none;
+            }
+
+        .navbar-nav.ml-auto .nav-item .nav-link {
+            font-size: 1rem;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-size: 1rem;
+            padding: 10px 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: #0056b3 !important;
+                text-decoration: none;
+            }
+
+                .navbar-nav .nav-link:hover::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+                    width: 100%;
+                    height: 2px;
+                    background-color: #222 !important;
+                }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Hesaplayıcı</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">İletişim</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav ml-auto">
+                        @if (tokenexplorer == false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Signin">Giriş Yap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Login">Kayıt Ol</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @ViewData["UserName"] <!-- Kullanıcı adı burada görünecek -->
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" href="/Signin/LogOut">Çıkış Yap</a></li>
+                                    <li></li>
+                                    <li></li>
+                                    <li></li>
+                                    <li></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            Hesaplayıcı - Bu sitenin tüm hakları saklıdır ve tarafımıza aittir.
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Hakkımızda daha fazla bilgi edinin.</a>
+        </div>
+    </footer>
+    <script src="~/js/notiflix.min.js"></script>
+    <script src="~/js/jspdf.umd.min.js"></script>
+    <script src="~/js/xlsx.full.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

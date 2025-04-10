@@ -1,0 +1,18 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=LAPTOP-NGT59FMF\\MSSQLSERVER1;Initial Catalog=Calculator;User Id=test; Password=Test1453...; Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False"
+  },
+  "Token": {
+    "Issuer": "www.nuri.com",
+    "Audience": "www.nuri.com",
+    "Key": "bakbakalimSucukolacakinsanlarNasilgozukuyormus",
+    "Expiration": "60"
+  }
+}
